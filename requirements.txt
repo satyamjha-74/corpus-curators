@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+nltk
+spacy
+scikit-learn
+numpy
+pypdf
+requests
+python-dotenv
+pytest
+httpx

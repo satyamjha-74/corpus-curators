@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocBrief - Document Summarizer | Corpus Curators</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="logo"><span class="logo-mark">D</span> DocBrief</div>
+    <span class="team"> Corpus Curators</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Long Documents, <span class="grad">Short Summary.</span></h1>
+    <p>Upload the Medical or legal document and Get short summary with the help of NLP + AI.</p>
+  </section>
+
+  <!-- INPUT -->
+  <section class="card input-card">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="file" role="tab">Upload file</button>
+      <button class="tab" data-tab="text" role="tab">Paste text</button>
+    </div>
+
+    <div id="pane-file" class="pane">
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" accept="{{ accept }}" hidden>
+        <div class="drop-icon">&#8679;</div>
+        <div class="drop-title" id="drop-title">Drag &amp; Drop the file here</div>
+        <div class="drop-sub" id="drop-sub">or select by click. {{ types_text }}, max {{ max_mb }} MB</div>
+      </label>
+    </div>
+
+    <div id="pane-text" class="pane hidden">
+      <textarea id="text" rows="9" placeholder="Document ka text yahan paste karo..."></textarea>
+      <button type="button" class="link" id="sample-btn">Sample text try karo</button>
+    </div>
+
+    <div class="options">
+      <div class="opt">
+        <span class="opt-label">Summary length</span>
+        <div class="seg" id="length-seg">
+          <button type="button" data-v="short">Short</button>
+          <button type="button" data-v="medium" class="active">Medium</button>
+          <button type="button" data-v="detailed">Detailed</button>
+        </div>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="use-llm" checked>
+        <span class="slider"></span>
+        <span class="switch-text">AI (LLM) summary
+          <small>Only selected sentences are sent</small></span>
+      </label>
+    </div>
+
+    <div id="error" class="error hidden" role="alert"></div>
+
+    <button class="btn" id="go">
+      <span class="spinner hidden" id="spin"></span>
+      <span id="go-text">Summarize</span>
+    </button>
+  </section>
+
+  <!-- RESULTS -->
+  <div id="results" class="hidden">
+    <section class="card summary-card">
+      <div class="card-head">
+        <h2>Summary</h2>
+        <div class="head-right">
+          <span class="badge" id="method"></span>
+          <button class="ghost" id="copy">Copy</button>
+        </div>
+      </div>
+      <div id="summary" class="summary"></div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <!-- Analyzers ke cards yahan JS se bante hain -->
+    <div class="grid" id="analyses"></div>
+
+    <section class="card">
+      <h3>Original sentences used to create the summary</h3>
+      <ol id="key-sentences" class="key-list"></ol>
+    </section>
+  </div>
+
+  <p class="disclaimer">
+    "This tool is for reading and information support only.
+    It is not a replacement for a doctor's or lawyer's advice.
+    The summary may contain errors or missing details.
+    Do not upload private or sensitive documents."
+  </p>
+</main>
+
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
